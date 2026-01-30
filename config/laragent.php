@@ -65,17 +65,19 @@ return [
             'default_truncation_threshold' => 1000000,
             'default_max_completion_tokens' => 10000,
             'default_temperature' => 1,
-            'model' => 'gemini-2.0-flash-latest',
+            'model' => 'gemini-2.5-pro',
         ],
 
         'gemini_native' => [
             'label' => 'gemini',
             'api_key' => env('GEMINI_API_KEY'),
-            'driver' => \LarAgent\Drivers\Gemini\GeminiDriver::class,
+            // Driver con fix de function_response en historial persistido:
+            'driver' => \App\AiAgents\LlmDrivers\NativeGeminiDriver::class,
+            // 'driver' => \LarAgent\Drivers\Gemini\GeminiDriver::class,
             'default_truncation_threshold' => 1000000,
             'default_max_completion_tokens' => 10000,
             'default_temperature' => 1,
-            'model' => 'gemini-2.0-flash-latest',
+            'model' => 'gemini-2.5-pro', // Soporte para visión/imágenes
         ],
 
         'groq' => [
@@ -90,7 +92,7 @@ return [
         'claude' => [
             'label' => 'claude',
             'api_key' => env('ANTHROPIC_API_KEY'),
-            'model' => 'claude-3-7-sonnet-latest',
+            'model' => 'claude-sonnet-4-5-20250929',
             'driver' => \LarAgent\Drivers\Anthropic\ClaudeDriver::class,
             'default_truncation_threshold' => 200000,
             'default_max_completion_tokens' => 8192,

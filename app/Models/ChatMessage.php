@@ -150,4 +150,3 @@ class ChatMessage extends Model
         return $preview;
     }
 }
-
